@@ -4,7 +4,7 @@
   "type": "commonjs",
   "description": "API del Panel Operativo de Faena",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "files": [
     "dist"
   ],

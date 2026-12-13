@@ -226,3 +226,7 @@ La arquitectura detallada e invariantes están en [`docs/architecture.md`](docs/
 - CORS explícito, Helmet, límites de cuerpo y logs sin secretos.
 - La identidad usada en auditoría sale de la sesión, nunca del cuerpo.
 - En producción se termina TLS delante de la aplicación y se activa `AUTH_COOKIE_SECURE=true`.
+
+## Licencia
+
+[MIT](LICENSE). La demo pública usa datos ficticios.

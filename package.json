@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Panel operativo para monitoreo de sensores y gestión de trabajo en una faena minera.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=24.0.0",
     "pnpm": ">=11.0.0"
