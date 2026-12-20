@@ -4,11 +4,14 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, type Prisma } from '../dist/generated/prisma/client.js';
 import { IncidentStatus, Priority, Role, WorkOrderStatus } from '../dist/generated/prisma/enums.js';
 import { calculateIncidentSeverity } from '@faena/contracts';
+import { withDatabaseRetry } from '../dist/database/startup-retry.js';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error('DATABASE_URL is required for the seed');
 
-const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+const client = new PrismaClient({
+  adapter: new PrismaPg({ connectionString, connectionTimeoutMillis: 10000 }),
+});
 
 const seedUsers = [
   {
@@ -25,23 +28,45 @@ const seedUsers = [
   },
 ] as const;
 
+async function prepareUsers() {
+  const prepared = [];
+  for (const { email, name, role, password } of seedUsers) {
+    if (!password || password.length < 12) {
+      throw new Error(`SEED password missing or too short for ${email}`);
+    }
+    prepared.push({
+      email,
+      name,
+      role,
+      passwordHash: await argon2.hash(password, { type: argon2.argon2id }),
+    });
+  }
+  return prepared;
+}
+
 async function main(): Promise<void> {
+  // Do CPU-intensive work once, before taking any database locks.
+  const prepared = await prepareUsers();
+  await withDatabaseRetry('seed', () =>
+    client.$transaction((tx) => populate(tx, prepared), { maxWait: 10000, timeout: 60000 }),
+  );
+}
+
+async function populate(
+  prisma: Prisma.TransactionClient,
+  prepared: Awaited<ReturnType<typeof prepareUsers>>,
+): Promise<void> {
   // Public demo: visitors change the data, so each start brings it back to
   // the seeded state. Children first, for the foreign keys.
   // Both switches, so a stray DEMO_RESET alone cannot wipe a real installation.
   if (process.env.DEMO_RESET === 'true' && process.env.DEMO_LOGIN === 'true') {
-    await prisma.$transaction([
-      prisma.workOrder.deleteMany(),
-      prisma.incident.deleteMany(),
-      prisma.reading.deleteMany(),
-    ]);
+    await prisma.workOrder.deleteMany();
+    await prisma.incident.deleteMany();
+    await prisma.reading.deleteMany();
   }
 
   const users = [];
-  for (const user of seedUsers) {
-    if (!user.password || user.password.length < 12) {
-      throw new Error(`SEED password missing or too short for ${user.email}`);
-    }
+  for (const user of prepared) {
     users.push(
       await prisma.user.upsert({
         where: { email: user.email },
@@ -49,13 +74,13 @@ async function main(): Promise<void> {
           name: user.name,
           role: user.role,
           active: true,
-          passwordHash: await argon2.hash(user.password, { type: argon2.argon2id }),
+          passwordHash: user.passwordHash,
         },
         create: {
           email: user.email,
           name: user.name,
           role: user.role,
-          passwordHash: await argon2.hash(user.password, { type: argon2.argon2id }),
+          passwordHash: user.passwordHash,
         },
       }),
     );
@@ -172,7 +197,7 @@ async function main(): Promise<void> {
   for (const [sensorIndex, sensor] of sensors.entries()) {
     for (let readingIndex = 0; readingIndex < 12; readingIndex += 1) {
       const readingSeed = `${sensor.code}-${readingIndex}`;
-      const id = await compatibleReadingId(readingSeed);
+      const id = await compatibleReadingId(prisma, readingSeed);
       const measuredAt = new Date(baseTime + (sensorIndex * 12 + readingIndex) * 5 * 60_000);
       const isOutlier = readingIndex === 10;
       const span = Number(sensor.maxValue) - Number(sensor.minValue);
@@ -298,7 +323,10 @@ function deterministicUuid(seed: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-async function compatibleReadingId(seed: string): Promise<string> {
+async function compatibleReadingId(
+  prisma: Prisma.TransactionClient,
+  seed: string,
+): Promise<string> {
   const legacyId = legacyDeterministicUuid(seed);
   const existingLegacyReading = await prisma.reading.findUnique({
     where: { id: legacyId },
@@ -315,4 +343,4 @@ function legacyDeterministicUuid(seed: string): string {
   return `${hex}-0000-4000-8000-${hex}${hex.slice(0, 4)}`;
 }
 
-main().finally(() => prisma.$disconnect());
+main().finally(() => client.$disconnect());
