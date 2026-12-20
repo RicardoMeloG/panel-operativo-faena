@@ -1239,7 +1239,7 @@ export type $IncidentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type IncidentGetPayload<S extends boolean | null | undefined | IncidentDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$IncidentPayload, S>
 
 export type IncidentCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<IncidentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+  Omit<IncidentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
     select?: IncidentCountAggregateInputType | true
   }
 
@@ -1694,6 +1694,7 @@ export type IncidentFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Filter, which Incident to fetch.
    */
   where: Prisma.IncidentWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1716,6 +1717,7 @@ export type IncidentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    * Filter, which Incident to fetch.
    */
   where: Prisma.IncidentWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1768,6 +1770,7 @@ export type IncidentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Filter by unique combinations of Incidents.
    */
   distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1820,6 +1823,7 @@ export type IncidentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
    * Filter by unique combinations of Incidents.
    */
   distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1872,6 +1876,7 @@ export type IncidentFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Filter by unique combinations of Incidents.
    */
   distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1894,6 +1899,7 @@ export type IncidentCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * The data needed to create a Incident.
    */
   data: Prisma.XOR<Prisma.IncidentCreateInput, Prisma.IncidentUncheckedCreateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1954,6 +1960,7 @@ export type IncidentUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Choose, which Incident to update.
    */
   where: Prisma.IncidentWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2032,6 +2039,7 @@ export type IncidentUpsertArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * In case the Incident was found with the provided `where` argument, update it with this data.
    */
   update: Prisma.XOR<Prisma.IncidentUpdateInput, Prisma.IncidentUncheckedUpdateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2054,6 +2062,7 @@ export type IncidentDeleteArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Filter which Incident to delete.
    */
   where: Prisma.IncidentWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**

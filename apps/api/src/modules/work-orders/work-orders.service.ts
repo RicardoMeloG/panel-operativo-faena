@@ -63,6 +63,7 @@ export class WorkOrdersService {
     const [data, total] = await this.prisma.$transaction([
       this.prisma.workOrder.findMany({
         where,
+        relationLoadStrategy: 'join',
         include: this.include(),
         orderBy: { [sortBy]: sortDirection },
         skip: (filters.page - 1) * filters.pageSize,

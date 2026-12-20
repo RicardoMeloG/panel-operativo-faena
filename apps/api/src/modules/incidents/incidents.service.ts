@@ -61,6 +61,7 @@ export class IncidentsService {
     const [data, total] = await this.prisma.$transaction([
       this.prisma.incident.findMany({
         where,
+        relationLoadStrategy: 'join',
         include: this.include(),
         orderBy: { [sortBy]: sortDirection },
         skip: (filters.page - 1) * filters.pageSize,
