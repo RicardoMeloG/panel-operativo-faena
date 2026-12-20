@@ -146,6 +146,8 @@ describe('App', () => {
     expect(screen.getByText('15 bar')).toBeInTheDocument();
     expect(screen.getByText(/Rango 2 – 10 bar/)).toBeInTheDocument();
     expect(screen.queryByText('Filtrar incidentes')).not.toBeInTheDocument();
+    // Carga MUI y la tabla antes de medir la transición de la ruta en jsdom.
+    await import('./features/incidents/IncidentsPage');
     await user.click(screen.getByRole('link', { name: /Incidentes/ }));
     await waitFor(() => expect(screen.getByText('Filtrar incidentes')).toBeInTheDocument(), {
       timeout: 5_000,
@@ -665,8 +667,10 @@ describe('App', () => {
       expect(screen.getByRole('button', { name: 'Nueva orden' })).toBeInTheDocument(),
     );
     await user.click(screen.getByRole('button', { name: 'Nueva orden' }));
-    await user.type(screen.getByLabelText('Título'), 'Inspección preventiva');
-    await user.type(screen.getByLabelText('Descripción'), 'Revisión programada de rutina');
+    await user.click(screen.getByLabelText('Título'));
+    await user.paste('Inspección preventiva');
+    await user.click(screen.getByLabelText('Descripción'));
+    await user.paste('Revisión programada de rutina');
     await user.click(screen.getByRole('button', { name: 'Crear orden' }));
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/work-orders'),
@@ -1021,7 +1025,8 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Nueva orden' }));
     dialog = await screen.findByRole('dialog');
 
-    await user.type(within(dialog).getByLabelText('Título'), 'Reparar sensor de temperatura');
+    await user.click(within(dialog).getByLabelText('Título'));
+    await user.paste('Reparar sensor de temperatura');
     await user.click(within(dialog).getByRole('button', { name: 'Crear orden' }));
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/work-orders'),

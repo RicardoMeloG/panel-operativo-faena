@@ -935,7 +935,7 @@ export type $SensorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type SensorGetPayload<S extends boolean | null | undefined | SensorDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$SensorPayload, S>
 
 export type SensorCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<SensorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+  Omit<SensorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
     select?: SensorCountAggregateInputType | true
   }
 
@@ -1387,6 +1387,7 @@ export type SensorFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Filter, which Sensor to fetch.
    */
   where: Prisma.SensorWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1409,6 +1410,7 @@ export type SensorFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    * Filter, which Sensor to fetch.
    */
   where: Prisma.SensorWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1461,6 +1463,7 @@ export type SensorFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Filter by unique combinations of Sensors.
    */
   distinct?: Prisma.SensorScalarFieldEnum | Prisma.SensorScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1513,6 +1516,7 @@ export type SensorFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    * Filter by unique combinations of Sensors.
    */
   distinct?: Prisma.SensorScalarFieldEnum | Prisma.SensorScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1565,6 +1569,7 @@ export type SensorFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Filter by unique combinations of Sensors.
    */
   distinct?: Prisma.SensorScalarFieldEnum | Prisma.SensorScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1587,6 +1592,7 @@ export type SensorCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * The data needed to create a Sensor.
    */
   data: Prisma.XOR<Prisma.SensorCreateInput, Prisma.SensorUncheckedCreateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1647,6 +1653,7 @@ export type SensorUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Choose, which Sensor to update.
    */
   where: Prisma.SensorWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1725,6 +1732,7 @@ export type SensorUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * In case the Sensor was found with the provided `where` argument, update it with this data.
    */
   update: Prisma.XOR<Prisma.SensorUpdateInput, Prisma.SensorUncheckedUpdateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1747,6 +1755,7 @@ export type SensorDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Filter which Sensor to delete.
    */
   where: Prisma.SensorWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**

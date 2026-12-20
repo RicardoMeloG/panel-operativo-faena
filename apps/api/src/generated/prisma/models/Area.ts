@@ -567,7 +567,7 @@ export type $AreaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type AreaGetPayload<S extends boolean | null | undefined | AreaDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$AreaPayload, S>
 
 export type AreaCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<AreaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+  Omit<AreaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
     select?: AreaCountAggregateInputType | true
   }
 
@@ -1014,6 +1014,7 @@ export type AreaFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Filter, which Area to fetch.
    */
   where: Prisma.AreaWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1036,6 +1037,7 @@ export type AreaFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    * Filter, which Area to fetch.
    */
   where: Prisma.AreaWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1088,6 +1090,7 @@ export type AreaFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Filter by unique combinations of Areas.
    */
   distinct?: Prisma.AreaScalarFieldEnum | Prisma.AreaScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1140,6 +1143,7 @@ export type AreaFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    * Filter by unique combinations of Areas.
    */
   distinct?: Prisma.AreaScalarFieldEnum | Prisma.AreaScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1192,6 +1196,7 @@ export type AreaFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Filter by unique combinations of Areas.
    */
   distinct?: Prisma.AreaScalarFieldEnum | Prisma.AreaScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1214,6 +1219,7 @@ export type AreaCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * The data needed to create a Area.
    */
   data: Prisma.XOR<Prisma.AreaCreateInput, Prisma.AreaUncheckedCreateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1270,6 +1276,7 @@ export type AreaUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Choose, which Area to update.
    */
   where: Prisma.AreaWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1344,6 +1351,7 @@ export type AreaUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * In case the Area was found with the provided `where` argument, update it with this data.
    */
   update: Prisma.XOR<Prisma.AreaUpdateInput, Prisma.AreaUncheckedUpdateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1366,6 +1374,7 @@ export type AreaDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Filter which Area to delete.
    */
   where: Prisma.AreaWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**

@@ -11,7 +11,7 @@ async function bootstrap(): Promise<void> {
   configureApplication(app, config);
   app.enableShutdownHooks();
 
-  await app.listen(config.get('API_PORT', { infer: true }), '0.0.0.0');
+  await app.listen(config.get('API_PORT', { infer: true }), process.env.API_HOST ?? '0.0.0.0');
 
   // Public demo: a visitor's data must not stay forever when traffic keeps
   // the service awake. Ending the process makes the host start it again,

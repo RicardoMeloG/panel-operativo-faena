@@ -22,6 +22,14 @@ El sitio estático reenvía `/api/*` a la API. Para el navegador todo es un solo
 
 Nunca se activan en una instalación real.
 
+## Recuperación durante el arranque
+
+Tras las migraciones, la carga de datos (`seed`) y la comprobación inicial de PostgreSQL (`api`, con `SELECT 1`) admiten hasta cinco reintentos cada una. Ante un corte transitorio esperan 1, 2, 4, 8 y 16 segundos. Los errores de credenciales, esquema o restricciones detienen el arranque. El comando de migraciones mantiene su propio comportamiento.
+
+El borrado de la demo y la repoblación de las siete tablas se ejecutan en una sola transacción con un límite de 60 segundos. Si una escritura falla, se revierte la carga completa. Las contraseñas se procesan antes de abrir la transacción. Se siguen necesitando los dos indicadores de demo para borrar datos.
+
+En los logs, filtra por `"stage":"seed"` o `"stage":"api"`. Cada intento registra `starting` y después `retry`, `ready` o `failed`. El evento `ready` de la API confirma la conexión inicial. Para verificar que ya acepta tráfico, consulta `GET /api/v1/health`.
+
 ## API (servicio web)
 
 - Runtime: Docker. Dockerfile `apps/api/Dockerfile`, contexto la raíz del repositorio.

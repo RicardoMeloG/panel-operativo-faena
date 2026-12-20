@@ -629,7 +629,7 @@ export type $ReadingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type ReadingGetPayload<S extends boolean | null | undefined | ReadingDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$ReadingPayload, S>
 
 export type ReadingCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<ReadingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+  Omit<ReadingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
     select?: ReadingCountAggregateInputType | true
   }
 
@@ -1076,6 +1076,7 @@ export type ReadingFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Filter, which Reading to fetch.
    */
   where: Prisma.ReadingWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1098,6 +1099,7 @@ export type ReadingFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    * Filter, which Reading to fetch.
    */
   where: Prisma.ReadingWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1150,6 +1152,7 @@ export type ReadingFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Filter by unique combinations of Readings.
    */
   distinct?: Prisma.ReadingScalarFieldEnum | Prisma.ReadingScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1202,6 +1205,7 @@ export type ReadingFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    * Filter by unique combinations of Readings.
    */
   distinct?: Prisma.ReadingScalarFieldEnum | Prisma.ReadingScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1254,6 +1258,7 @@ export type ReadingFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Filter by unique combinations of Readings.
    */
   distinct?: Prisma.ReadingScalarFieldEnum | Prisma.ReadingScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1276,6 +1281,7 @@ export type ReadingCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * The data needed to create a Reading.
    */
   data: Prisma.XOR<Prisma.ReadingCreateInput, Prisma.ReadingUncheckedCreateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1336,6 +1342,7 @@ export type ReadingUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Choose, which Reading to update.
    */
   where: Prisma.ReadingWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1414,6 +1421,7 @@ export type ReadingUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * In case the Reading was found with the provided `where` argument, update it with this data.
    */
   update: Prisma.XOR<Prisma.ReadingUpdateInput, Prisma.ReadingUncheckedUpdateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -1436,6 +1444,7 @@ export type ReadingDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Filter which Reading to delete.
    */
   where: Prisma.ReadingWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**

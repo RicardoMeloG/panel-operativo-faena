@@ -1811,7 +1811,7 @@ export type $WorkOrderPayload<ExtArgs extends runtime.Types.Extensions.InternalA
 export type WorkOrderGetPayload<S extends boolean | null | undefined | WorkOrderDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload, S>
 
 export type WorkOrderCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<WorkOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+  Omit<WorkOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
     select?: WorkOrderCountAggregateInputType | true
   }
 
@@ -2273,6 +2273,7 @@ export type WorkOrderFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Filter, which WorkOrder to fetch.
    */
   where: Prisma.WorkOrderWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2295,6 +2296,7 @@ export type WorkOrderFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    * Filter, which WorkOrder to fetch.
    */
   where: Prisma.WorkOrderWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2347,6 +2349,7 @@ export type WorkOrderFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Filter by unique combinations of WorkOrders.
    */
   distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2399,6 +2402,7 @@ export type WorkOrderFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    * Filter by unique combinations of WorkOrders.
    */
   distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2451,6 +2455,7 @@ export type WorkOrderFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Filter by unique combinations of WorkOrders.
    */
   distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2473,6 +2478,7 @@ export type WorkOrderCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * The data needed to create a WorkOrder.
    */
   data: Prisma.XOR<Prisma.WorkOrderCreateInput, Prisma.WorkOrderUncheckedCreateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2533,6 +2539,7 @@ export type WorkOrderUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Choose, which WorkOrder to update.
    */
   where: Prisma.WorkOrderWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2611,6 +2618,7 @@ export type WorkOrderUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * In case the WorkOrder was found with the provided `where` argument, update it with this data.
    */
   update: Prisma.XOR<Prisma.WorkOrderUpdateInput, Prisma.WorkOrderUncheckedUpdateInput>
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**
@@ -2633,6 +2641,7 @@ export type WorkOrderDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Filter which WorkOrder to delete.
    */
   where: Prisma.WorkOrderWhereUniqueInput
+  relationLoadStrategy?: Prisma.RelationLoadStrategy
 }
 
 /**

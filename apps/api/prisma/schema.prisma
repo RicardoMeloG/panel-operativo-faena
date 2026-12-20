@@ -2,6 +2,8 @@ generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
   moduleFormat = "cjs"
+  // Load related records in one query instead of overlapping queries on a transaction's pg client.
+  previewFeatures = ["relationJoins"]
 }
 
 datasource db {
