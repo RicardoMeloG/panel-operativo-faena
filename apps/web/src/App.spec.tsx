@@ -58,9 +58,10 @@ describe('App', () => {
       </BrowserRouter>,
     );
 
-    await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Estado de la faena' })).toBeInTheDocument(),
-    );
+    // La primera visita también espera la carga diferida del resumen y sus consultas.
+    expect(
+      await screen.findByRole('heading', { name: 'Estado de la faena' }, { timeout: 5_000 }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Supervisión · Supervisor')).toBeInTheDocument();
     expect(screen.getByText('Uso interno · Operación de faena')).toBeInTheDocument();
   });
